@@ -1,0 +1,13 @@
+{
+  "name": "jobmatch-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Platforma za pronalazak posla zasnovana na Neo4j i Cassandra bazama.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.22.3",
+    "npm": ">=10"
+  }
+}
