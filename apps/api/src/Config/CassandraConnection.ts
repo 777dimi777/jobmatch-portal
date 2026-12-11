@@ -1,22 +1,15 @@
 import cassandra from "cassandra-driver";
 
+const contactPoints = (process.env.CASSANDRA_CONTACT_POINTS ?? "127.0.0.1")
+  .split(",")
+  .map((contactPoint) => contactPoint.trim());
 
-const con = new cassandra.Client({
-        contactPoints: [process.env.CASSANDRA_CONNECTION ?? '127.0.0.1:9042'],
-        localDataCenter: 'datacenter1',
-        keyspace: 'app_data'
-    });
+export const cassandraClient = new cassandra.Client({
+  contactPoints,
+  localDataCenter: process.env.CASSANDRA_LOCAL_DATACENTER ?? "datacenter1",
+  keyspace: process.env.CASSANDRA_KEYSPACE ?? "jobmatch",
+});
 
-export async function connectToCassandra(){
-    try{
-        await con.connect()
-        return true
-    }
-    catch(err)
-    {
-        console.log(err)
-        return false
-    }
+export async function connectToCassandra(): Promise<void> {
+  await cassandraClient.connect();
 }
-
-

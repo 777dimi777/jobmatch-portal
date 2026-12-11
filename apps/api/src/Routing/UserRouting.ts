@@ -1,21 +1,9 @@
-import Express from "express";
-const router = Express.Router()
+import { Router } from "express";
 
+const router = Router();
 
+router.get("/", (_request, response) => {
+  response.status(200).json({ message: "User route is ready" });
+});
 
-
-
-router.get('/', (req, res)=>{
-
-
-    
-    console.log("RADI")
-})
-
-
-
-
-
-
-
-export default router
+export default router;
