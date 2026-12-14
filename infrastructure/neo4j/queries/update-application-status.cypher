@@ -1,18 +1,27 @@
-// Poslodavac prelazi prijavu iz statusa APPLIED u REVIEWING.
+// Poslodavac menja status prijave samo za oglas svoje kompanije.
 
-MATCH (candidate:Candidate {id: "candidate-marko"})
+MATCH (employer:Employer {id: $employerId})
+      -[:MANAGES]->
+      (company:Company)
+      -[:POSTED]->
+      (job:Job {id: $jobId})
+
+MATCH (candidate:Candidate {id: $candidateId})
       -[application:APPLIED_TO]->
-      (job:Job {id: "job-frontend-react"})
+      (job)
 
-WHERE application.status = "APPLIED"
+WHERE application.status = $expectedStatus
+  AND $newStatus IN ["REVIEWING", "INTERVIEW", "REJECTED", "ACCEPTED"]
 
 SET
-  application.status = "REVIEWING",
+  application.status = $newStatus,
   application.updatedAt = datetime(),
   application.statusChangedAt = datetime()
 
 RETURN
+  application.id AS applicationId,
   candidate.fullName AS kandidat,
   job.title AS posao,
-  application.status AS novi_status,
-  application.updatedAt AS vreme_izmene;
+  company.name AS kompanija,
+  application.status AS noviStatus,
+  application.statusChangedAt AS vremePromene;
