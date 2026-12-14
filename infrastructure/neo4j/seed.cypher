@@ -80,6 +80,21 @@ MERGE (techNova)-[:POSTED]->(frontendJob)
 MERGE (frontendJob)-[:LOCATED_IN]->(belgrade)
 
 
+MERGE (anaUser:User {id: "user-ana"})
+ON CREATE SET
+  anaUser.email = "ana.jovanovic@technova.example",
+  anaUser.name = "Ana Jovanović",
+  anaUser.role = "EMPLOYER",
+  anaUser.createdAt = datetime()
+
+MERGE (ana:Employer {id: "employer-ana"})
+ON CREATE SET
+  ana.fullName = "Ana Jovanović",
+  ana.position = "HR Manager"
+
+MERGE (anaUser)-[:HAS_EMPLOYER_PROFILE]->(ana)
+MERGE (ana)-[:MANAGES]->(techNova)
+
 MERGE (frontendJob)-[jobReact:REQUIRES_SKILL]->(react)
 ON CREATE SET
   jobReact.mandatory = true,
