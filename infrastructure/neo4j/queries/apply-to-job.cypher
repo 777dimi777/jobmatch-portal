@@ -1,22 +1,16 @@
-// Kandidat Marko aplicira na Frontend Developer oglas.
-
-MATCH (candidate:Candidate {id: "candidate-marko"})
-MATCH (job:Job {id: "job-frontend-react"})
+MATCH (candidate:Candidate {id: $candidateId})
+MATCH (job:Job {id: $jobId, status: "PUBLISHED"})
 
 MERGE (candidate)-[application:APPLIED_TO]->(job)
 
 ON CREATE SET
-  application.id = "application-marko-frontend-react",
+  application.id = randomUUID(),
   application.status = "APPLIED",
-  application.note = "Zainteresovan sam za ovu poziciju.",
+  application.note = $note,
   application.appliedAt = datetime(),
   application.updatedAt = datetime()
 
-ON MATCH SET
-  application.updatedAt = datetime()
-
 RETURN
-  candidate.fullName AS kandidat,
-  job.title AS posao,
+  application.id AS applicationId,
   application.status AS status,
-  application.appliedAt AS datum_prijave;
+  application.appliedAt AS appliedAt;
