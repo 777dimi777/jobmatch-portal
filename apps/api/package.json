@@ -12,7 +12,8 @@
     "cassandra-driver": "^4.10.0",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "neo4j-driver": "^6.3.2"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
