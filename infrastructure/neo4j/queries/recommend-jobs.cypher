@@ -1,4 +1,5 @@
-MATCH (candidate:Candidate {id: "candidate-marko"})
+// Preporuke za kandidata čiji ID dobijamo kroz parametar.
+MATCH (candidate:Candidate {id: $candidateId})
 MATCH (company:Company)-[:POSTED]->(job:Job {status: "PUBLISHED"})
 MATCH (job)-[requirement:REQUIRES_SKILL]->(requiredSkill:Skill)
 
