@@ -5,10 +5,13 @@ const router = Express.Router()
 
 
 
+// router.post('/create')
+
+
 router.get('/', (req, res)=>{
 
 
-    
+
     console.log("RADI")
 })
 
