@@ -47,5 +47,59 @@ router.get("/:candidateId/skills", async (request, response) => {
     await session.close();
   }
 });
+router.get("/:candidateId/applications", async (request, response) => {
+  const candidateId = request.params.candidateId;
+  const session = neo4jDriver.session();
 
+  try {
+    const result = await session.run(
+      `
+      MATCH (candidate:Candidate {id: $candidateId})
+            -[application:APPLIED_TO]->
+            (job:Job)
+
+      MATCH (company:Company)-[:POSTED]->(job)
+
+      OPTIONAL MATCH (job)-[:LOCATED_IN]->(location:Location)
+
+      RETURN
+        application.id AS applicationId,
+        application.status AS status,
+        application.appliedAt AS appliedAt,
+        job.id AS jobId,
+        job.title AS title,
+        company.name AS company,
+        location.name AS location
+
+      ORDER BY application.appliedAt DESC, jobId ASC
+      LIMIT 20
+      `,
+      { candidateId },
+    );
+
+    const applications = result.records.map((record) => {
+      const appliedAt = record.get("appliedAt");
+
+      return {
+        applicationId: record.get("applicationId"),
+        status: record.get("status"),
+        appliedAt: appliedAt ? appliedAt.toString() : null,
+        jobId: record.get("jobId"),
+        title: record.get("title"),
+        company: record.get("company"),
+        location: record.get("location"),
+      };
+    });
+
+    response.status(200).json({ applications });
+  } catch (error) {
+    console.error("Greška pri učitavanju prijava:", error);
+
+    response.status(500).json({
+      message: "Prijave trenutno nisu dostupne.",
+    });
+  } finally {
+    await session.close();
+  }
+});
 export default router;
